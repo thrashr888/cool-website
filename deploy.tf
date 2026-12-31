@@ -11,6 +11,7 @@ module "s3-website" {
   
 module "s3_bucket" {
   source = "terraform-aws-modules/s3-bucket/aws"
+  version = "5.18.0"
   create_bucket = true
 
   bucket = "cool-website-module"
