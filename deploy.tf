@@ -8,9 +8,9 @@ module "s3-website" {
 
   bucket_name = "cool-website"
 }
-  
+
 module "s3_bucket" {
-  source = "terraform-aws-modules/s3-bucket/aws"
+  source        = "terraform-aws-modules/s3-bucket/aws"
   create_bucket = true
 
   bucket = "cool-website-module"
@@ -22,9 +22,10 @@ module "s3_bucket" {
   versioning = {
     enabled = false
   }
+  version = "5.18.0"
 }
 
 output "website_endpoint" {
   description = "The public url of our cool website"
-  value = module.s3-website.website_endpoint
+  value       = module.s3-website.website_endpoint
 }
